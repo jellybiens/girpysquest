@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — audio.js : chiptune synth for sound effects & music
+// GURPY — audio.js : chiptune synth for sound effects & music
 // Everything is generated live with the Web Audio API.
 // =============================================================
 

@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — ui.js : HUD (canvas) and menus (DOM overlays)
+// GURPY — ui.js : HUD (canvas) and menus (DOM overlays)
 // =============================================================
 
 const UI = {
@@ -304,7 +304,7 @@ const UI = {
   view_title() {
     const has = Save.hasSave();
     return `
-      <h1 class="logo">GIRPY</h1>
+      <h1 class="logo">GURPY</h1>
       <p class="sub">Explore a spooky school, dig for treasure, craft keys and climb five floors to face the Giant Baby Dragon.</p>
       <div class="col">
         ${has ? '<button class="big" data-act="continue">▶ Continue</button>' : ''}
@@ -480,7 +480,7 @@ const UI = {
 
   view_death() {
     const can = G.player.coins >= CONFIG.revivalCost;
-    return `<h2 class="dead">Girpy fainted!</h2>
+    return `<h2 class="dead">Gurpy fainted!</h2>
       <p>Choose what happens next. If you don't choose in time, the baby dragon gets hungry…</p>
       <div class="choices">
         <div class="choice"><b>Restart Level</b><span class="muted">Start Floor ${G.floor} again from the beginning. You stay on this floor.</span><button data-act="restart">↻ Restart Floor ${G.floor}</button></div>
@@ -500,7 +500,7 @@ const UI = {
     const s = G.stats;
     const mins = Math.floor(s.time / 60), secs = Math.floor(s.time % 60);
     return `<h1 class="logo win">VICTORY!</h1>
-      <p class="sub">Girpy defeated the Giant Baby Dragon and conquered all five floors of the school!</p>
+      <p class="sub">Gurpy defeated the Giant Baby Dragon and conquered all five floors of the school!</p>
       <div class="stats"><div><b>${mins}:${String(secs).padStart(2, '0')}</b><span>play time</span></div><div><b>${s.kills}</b><span>creatures defeated</span></div><div><b>${G.player.level}</b><span>final level</span></div><div><b>${s.deaths}</b><span>faints</span></div></div>
       <div class="row"><button class="big" data-act="new">Play again</button><button data-act="toTitle">Title screen</button></div>`;
   },

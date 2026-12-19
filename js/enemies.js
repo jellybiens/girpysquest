@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — enemies.js : enemy AI, spawning, combat, and the boss
+// GURPY — enemies.js : enemy AI, spawning, combat, and the boss
 // =============================================================
 
 const EHW = 10, EHH = 6;
@@ -86,7 +86,7 @@ const Enemies = {
     this.list = this.list.filter((e) => !e.dead || e.deathT > 0);
 
     const room = G.room;
-    // shared flow field toward Girpy
+    // shared flow field toward Gurpy
     const p = G.player;
     const tile = Math.floor(p.y / T) * room.w + Math.floor(p.x / T);
     this.flowT -= dt;
@@ -269,7 +269,7 @@ const Enemies = {
     Player.gainXP(CONFIG.xp.kill);
   },
 
-  // called when Girpy walks through a door: nearby chasers follow (never into safe rooms)
+  // called when Gurpy walks through a door: nearby chasers follow (never into safe rooms)
   onPlayerLeave(oldRoom, door, newRoom, arrival) {
     if (newRoom.safe) {
       for (const e of this.list) if (e.room === oldRoom.id && e.state === 'chase') { e.state = 'search'; e.searchT = 3; e.bubble = '?'; e.bubbleT = 1.5; }

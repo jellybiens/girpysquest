@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — inventory.js : hotbar, backpack, crafting, loot
+// GURPY — inventory.js : hotbar, backpack, crafting, loot
 // =============================================================
 
 const SLOTS = 24;   // backpack capacity; first 8 are the hotbar

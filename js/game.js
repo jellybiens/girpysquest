@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — game.js : main loop, rendering, room & floor flow
+// GURPY — game.js : main loop, rendering, room & floor flow
 // =============================================================
 
 const G = {
@@ -112,7 +112,7 @@ const Game = {
     this.enterFloor(1, true);
     UI.close();
     G.state = 'play';
-    UI.tip('welcome', 'Welcome, Girpy! This classroom is safe. Walk to the shop bag on the desk and press E to buy a fork.');
+    UI.tip('welcome', 'Welcome, Gurpy! This classroom is safe. Walk to the shop bag on the desk and press E to buy a fork.');
     Save.save(false);
   },
 
@@ -135,7 +135,7 @@ const Game = {
     if (G.player.hearts <= 0) G.player.hearts = 1;
     UI.close();
     G.state = 'play';
-    UI.toast('Welcome back, Girpy!', 'good');
+    UI.toast('Welcome back, Gurpy!', 'good');
   },
 
   enterFloor(floor, fresh) {
@@ -516,9 +516,9 @@ const Game = {
     const p = G.player;
     const sx = p.x - G.cam.x, sy = p.y - G.cam.y;
     ctx.fillStyle = `rgba(10,5,18,${Math.min(0.6, t)})`; ctx.fillRect(0, 0, VW, VH);
-    // Girpy (until swallowed)
+    // Gurpy (until swallowed)
     if (t < 0.85) Art.girpy(ctx, Object.assign({}, p, { x: sx, y: sy, z: 0, moving: false, invuln: 0, swingT: 0, weaponId: null, carrying: null }), G.time);
-    // the baby dragon swoops in and gobbles Girpy up
+    // the baby dragon swoops in and gobbles Gurpy up
     const slide = U.ease(Math.min(1, t / 0.8));
     const dx = U.lerp(VW + 220, sx + 70, slide);
     const hop = t > 0.85 && t < 1.4 ? Math.abs(Math.sin((t - 0.85) * 12)) * 14 : 0;
@@ -539,9 +539,9 @@ const Game = {
     }
     if (t > 1.6) {
       ctx.fillStyle = '#fff'; ctx.font = `bold 20px ${FONT}`; ctx.textAlign = 'center';
-      ctx.fillText('The baby dragon got hungry and gobbled up Girpy!', VW / 2, VH / 2 + 110);
+      ctx.fillText('The baby dragon got hungry and gobbled up Gurpy!', VW / 2, VH / 2 + 110);
       ctx.fillStyle = '#ccc'; ctx.font = `bold 16px ${FONT}`;
-      ctx.fillText('(Don\'t worry, Girpy is fine.) Restarting floor ' + G.floor + '…', VW / 2, VH / 2 + 140);
+      ctx.fillText('(Don\'t worry, Gurpy is fine.) Restarting floor ' + G.floor + '…', VW / 2, VH / 2 + 140);
     }
   },
 
@@ -553,7 +553,7 @@ const Game = {
     for (let y = 40; y < VH; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke(); }
     ctx.strokeStyle = 'rgba(230,80,90,0.35)'; ctx.beginPath(); ctx.moveTo(70, 0); ctx.lineTo(70, VH); ctx.stroke();
     const dummy = (extra) => Object.assign({ x: 0, y: 0, z: 0, face: 1, anim: t, moving: false, invuln: 0, swingT: 0, weaponId: null, aimAngle: 0 }, extra);
-    // Girpy, big, like the top of the drawing
+    // Gurpy, big, like the top of the drawing
     ctx.save(); ctx.translate(170, 360); ctx.scale(2.6, 2.6);
     Art.girpy(ctx, dummy({ z: Math.max(0, Math.sin(t * 2.2) * 8) }), t);
     ctx.restore();

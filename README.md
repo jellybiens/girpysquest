@@ -1,10 +1,10 @@
-# Girpy's Quest
+# Gurpy's Quest
 
-A cartoon 2.5D top-down adventure game for the browser. Guide **Girpy**, the black-suited hero, through a spooky five-floor school. You'll dig for treasure, craft keys and fork upgrades, hide from creatures in lockers, keep yourself fed, and finally battle the **Giant Baby Dragon**.
+A cartoon 2.5D top-down adventure game for the browser. Guide **Gurpy**, the black-suited hero, through a spooky five-floor school. You'll dig for treasure, craft keys and fork upgrades, hide from creatures in lockers, keep yourself fed, and finally battle the **Giant Baby Dragon**.
 
 It's built with plain HTML, CSS and JavaScript (Canvas 2D and the Web Audio API). There are no libraries, no build step and no image or sound files: all artwork is drawn in code and all music and sound effects are synthesised live as chiptune.
 
-**Art style:** everything is drawn to look like Cassidy's original marker drawing. That means thick wobbly black outlines, coloured-in marker streaks, and Girpy with a big round head, spiky hair, sleepy eyes and a black suit. It also covers the shaggy brown monster, the hooded red-caped creature, the yellow classroom with pink curtains, and the row of hand-drawn hotbar boxes. The menus look like paper cards on a sheet of lined drawing paper and use a handwritten font (Patrick Hand).
+**Art style:** everything is drawn to look like Cassidy's original marker drawing. That means thick wobbly black outlines, coloured-in marker streaks, and Gurpy with a big round head, spiky hair, sleepy eyes and a black suit. It also covers the shaggy brown monster, the hooded red-caped creature, the yellow classroom with pink curtains, and the row of hand-drawn hotbar boxes. The menus look like paper cards on a sheet of lined drawing paper and use a handwritten font (Patrick Hand).
 
 ---
 
@@ -140,20 +140,20 @@ Enemies get faster, tougher and more likely to carry forks on each floor, and mo
 
 ## Health, food and death
 
-**Hearts.** Girpy has **3 hearts**, shown top left. Damage can take half a heart at a time. Food and resting heal, but the maximum is always 3.
+**Hearts.** Gurpy has **3 hearts**, shown top left. Damage can take half a heart at a time. Food and resting heal, but the maximum is always 3.
 
 **Food bar.** It slowly empties as you play, faster while sprinting and slower in safe rooms or while hiding. At **0** you start losing ½ heart every 8 seconds, so keep snacks in your hotbar. To eat, select the food and **hold** click or F.
 
 **Resting.** In a safe room, press **E** on a sleeping bag to rest. It heals 1 heart, costs some food, saves the game, and has a 25-second cooldown. You can carry sleeping bags (**R**) to set up your own base.
 
-**When Girpy faints** you get two choices:
+**When Gurpy faints** you get two choices:
 
 | Option | What happens |
 |---|---|
 | **Restart Level** | The current floor starts again from its beginning, with your items as they were when you arrived. You stay on the same floor. |
-| **Pay to Revive** | Costs **25 coins**. Girpy gets back up right where they fell, with full hearts and a moment of protection. |
+| **Pay to Revive** | Costs **25 coins**. Gurpy gets back up right where they fell, with full hearts and a moment of protection. |
 
-If you don't choose within 15 seconds, the baby dragon gets hungry and gobbles Girpy up in a cartoon animation. Girpy is fine, and the floor restarts.
+If you don't choose within 15 seconds, the baby dragon gets hungry and gobbles Gurpy up in a cartoon animation. Gurpy is fine, and the floor restarts.
 
 ---
 
@@ -372,7 +372,7 @@ js/
 **How it fits together**
 
 - Rendering happens on one canvas at 960×600 logical pixels, scaled to fit the window and sharp on high-DPI screens. Room backgrounds are drawn once and cached. Furniture, characters and pickups are sorted by their y position each frame for the 2.5D overlap.
-- Each room has a tile grid. Enemies use breadth-first-search distance fields to path around furniture toward Girpy.
+- Each room has a tile grid. Enemies use breadth-first-search distance fields to path around furniture toward Gurpy.
 - Floors are built from a seeded random generator, so a floor's layout is the same every time you play it.
 - Menus are HTML overlays, so the keyboard, screen readers and buttons all work normally.
 

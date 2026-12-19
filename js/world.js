@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — world.js : rooms, corridors, floors, collisions,
+// GURPY — world.js : rooms, corridors, floors, collisions,
 // pathfinding grid.
 // =============================================================
 
@@ -129,7 +129,7 @@ const World = {
     const W = r.W, H = r.H;
     // the classroom from Cassidy's drawing: yellow walls, pink curtains,
     // chalk maths on the board, padlocked locker, radiator, magenta rug
-    r.wallDecor.push({ type: 'blackboard', x: W / 2 - 140, w: 280, text: 'x = √5 + 3²     MOX 6½ ?\nWHAT IS THE ANSWER,\nGIRPY!' });
+    r.wallDecor.push({ type: 'blackboard', x: W / 2 - 140, w: 280, text: 'x = √5 + 3²     MOX 6½ ?\nWHAT IS THE ANSWER,\nGURPY!' });
     r.wallDecor.push({ type: 'window', x: 50 }, { type: 'window', x: W - 116 }, { type: 'clock', x: W / 2 + 175 });
     r.wallDecor.push({ type: 'poster', x: 150, seed: 2, rot: -0.08 }, { type: 'poster', x: W - 185, seed: 3, rot: 0.06 });
     r.carpets.push({ x: 200, y: 2 * T + 110, w: 400, h: 180, color: '#5bb0f0' });

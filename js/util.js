@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — util.js : math helpers, seeded random, input
+// GURPY — util.js : math helpers, seeded random, input
 // =============================================================
 
 const U = {

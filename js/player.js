@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — player.js : movement, jumping, combat, eating, digging
+// GURPY — player.js : movement, jumping, combat, eating, digging
 // =============================================================
 
 const PHW = 10, PHH = 6; // player footprint half sizes
@@ -42,7 +42,7 @@ const Player = {
       p.starveT += dt;
       if (p.starveT >= C.starvingDamageInterval) {
         p.starveT = 0;
-        UI.toast('Girpy is starving! Eat something!', 'warn');
+        UI.toast('Gurpy is starving! Eat something!', 'warn');
         this.hurt(C.starvingDamage, p.x, p.y, true);
       }
     } else p.starveT = 0;

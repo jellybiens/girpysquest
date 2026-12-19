@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — config.js
+// GURPY — config.js
 // Every tunable game value lives here so it is easy to adjust.
 // =============================================================
 
@@ -34,8 +34,8 @@ const CONFIG = {
   },
 
   enemies: {
-    walkSpeed: 150,          // a little faster than Girpy walking
-    sprintSpeed: 196,        // slower than Girpy sprinting
+    walkSpeed: 150,          // a little faster than Gurpy walking
+    sprintSpeed: 196,        // slower than Gurpy sprinting
     wanderSpeedFactor: 0.42,
     detectRadius: 175,       // about half a classroom
     chaseRadiusFactor: 1.7,

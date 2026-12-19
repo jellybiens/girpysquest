@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — save.js : automatic saving with localStorage
+// GURPY — save.js : automatic saving with localStorage
 // =============================================================
 
 const SAVE_KEY = 'girpy_save_v1';

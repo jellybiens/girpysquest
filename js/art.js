@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — art.js : all procedural artwork, drawn in the style of
+// GURPY — art.js : all procedural artwork, drawn in the style of
 // Cassidy's marker drawing: thick wobbly black outlines, flat
 // marker colours, chunky cartoon shapes.
 // Swap any function here for sprite images later without
@@ -195,7 +195,7 @@ const Art = {
   },
 
   // ---------------------------------------------------------
-  // Girpy — round white head, spiky hair, sleepy eyes, black suit
+  // Gurpy — round white head, spiky hair, sleepy eyes, black suit
   // ---------------------------------------------------------
   girpy(ctx, p, time) {
     const { x, y } = p, z = p.z || 0;

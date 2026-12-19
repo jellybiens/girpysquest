@@ -1,4 +1,4 @@
-/* GIRPY — styles.css : page housing, menus and touch controls
+/* GURPY — styles.css : page housing, menus and touch controls
    Styled like a marker drawing on a sheet of paper. */
 :root { color-scheme: light; --paper: #fbf8ef; --ink: #151515; --yellow: #ffe04a; --pink: #c2337a; --blue: #5bb0f0; --green: #9be08a; --red: #ff8f84; --muted: #5b5650; --card: #fff6cf; }
 * { box-sizing: border-box; min-width: 0; }

@@ -1,6 +1,6 @@
 'use strict';
 // =============================================================
-// GIRPY — interactions.js : doors, lockers, shop, vending,
+// GURPY — interactions.js : doors, lockers, shop, vending,
 // crafting tables, sleeping bags, digging, moving objects
 // =============================================================
 
