@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Girpy</title>
+<meta name="claude:search" content="Girpy is a cartoon 2.5D top-down adventure game played in the browser. You guide a black-suited hero through a spooky five-floor school, digging for treasure, crafting keys and fork upgrades, hiding from creatures in lockers, and finally battling a giant baby dragon. It has chiptune music, a Minecraft-style hotbar, crafting, saving and touch controls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="wrap">
+  <canvas id="game" aria-label="Girpy game screen"></canvas>
+  <div id="overlay"></div>
+</main>
+
+<div id="rotate">↻ Turn your device sideways to play Girpy</div>
+<div id="touch" aria-hidden="true">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="btns">
+    <button data-btn="attack" class="b-attack">⚔</button>
+    <button data-btn="Space" class="b-jump">Jump</button>
+    <button data-btn="KeyE" class="b-e">E</button>
+    <button data-btn="KeyR" class="b-r">R</button>
+  </div>
+  <div class="top">
+    <button data-btn="KeyB">Bag</button>
+    <button data-btn="KeyM">Map</button>
+    <button data-btn="Escape">❚❚</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/player.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/save.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
