@@ -48,7 +48,7 @@ const FX = {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const f of this.floats) {
       ctx.globalAlpha = Math.min(1, f.t * 2);
-      ctx.font = '900 16px "Baloo 2", system-ui';
+      ctx.font = `bold 16px ${FONT}`;
       ctx.strokeStyle = OL; ctx.lineWidth = 4; ctx.strokeText(f.text, f.x, f.y);
       ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
       if (f.icon) Art.drawIcon(ctx, f.icon, f.x + ctx.measureText(f.text).width / 2 + 12, f.y, 18);
@@ -85,6 +85,12 @@ const Game = {
       requestAnimationFrame((t) => this.loop(t));
     };
     if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+    // redraw cached art once the handwritten font has loaded
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+      Art.iconCache = {}; Art.urlCache = {};
+      if (World.data) for (const r of Object.values(World.data.rooms)) r.bg = null;
+      if (UI.menu) UI.render();
+    });
     addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'play') { Save.save(false); UI.open('pause'); } });
   },
 
@@ -394,7 +400,7 @@ const Game = {
   render() {
     const ctx = this.ctx, S = this.S, VW = CONFIG.view.w, VH = CONFIG.view.h;
     ctx.setTransform(S, 0, 0, S, 0, 0);
-    ctx.fillStyle = '#140d1c'; ctx.fillRect(0, 0, VW, VH);
+    ctx.fillStyle = '#e9e2d0'; ctx.fillRect(0, 0, VW, VH);
     if (G.state === 'title' || !G.room) { this.renderTitle(ctx); return; }
 
     const room = G.room, pal = CONFIG.floors[G.floor].pal, t = G.time;
@@ -427,7 +433,7 @@ const Game = {
     ctx.fillStyle = pal.wain; ctx.fillRect(0, room.H - T / 2, room.W, T / 2);
     ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, room.H - T / 2, room.W, 3);
     for (const d of room.doors) if (d.side === 'bottom') Art.door(ctx, d, room, pal, false, t);
-    if (p.sleepT > 0) { ctx.fillStyle = '#bfe9ff'; ctx.font = '900 18px "Baloo 2", system-ui'; ctx.fillText('Z z z', p.x + 10, p.y - 70 - (1.6 - p.sleepT) * 20); }
+    if (p.sleepT > 0) { ctx.fillStyle = '#bfe9ff'; ctx.font = `bold 18px ${FONT}`; ctx.fillText('Z z z', p.x + 10, p.y - 70 - (1.6 - p.sleepT) * 20); }
     UI.drawPrompt(ctx, t);
     ctx.restore();
 
@@ -446,16 +452,16 @@ const Game = {
     if (G.floorCard) {
       const fc = G.floorCard, a = Math.min(1, fc.t, (3.2 - fc.t) * 3);
       ctx.save(); ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgba(15,8,25,0.75)'; ctx.fillRect(0, VH / 2 - 60, VW, 110);
+      Art.rr(ctx, VW / 2 - 220, VH / 2 - 62, 440, 112, 12); Art.fillStroke(ctx, '#fffdf6', 4);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffd23f'; ctx.font = '900 44px "Baloo 2", system-ui'; ctx.fillText(fc.title, VW / 2, VH / 2 - 16);
-      ctx.fillStyle = '#fff'; ctx.font = '800 22px "Baloo 2", system-ui'; ctx.fillText(fc.sub, VW / 2, VH / 2 + 24);
+      ctx.fillStyle = OL; ctx.font = `bold 52px ${FONT}`; ctx.fillText(fc.title, VW / 2, VH / 2 - 18);
+      ctx.fillStyle = '#c2337a'; ctx.font = `bold 26px ${FONT}`; ctx.fillText(fc.sub, VW / 2, VH / 2 + 26);
       ctx.restore();
     }
     if (G.savedFlash > 0 && G.state === 'play') {
       ctx.globalAlpha = Math.min(1, G.savedFlash);
-      ctx.fillStyle = 'rgba(20,14,30,0.7)'; Art.rr(ctx, VW - 92, VH - 36, 82, 24, 8); ctx.fill();
-      ctx.fillStyle = '#7bd389'; ctx.font = '800 12px "Baloo 2", system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      Art.rr(ctx, VW - 92, VH - 36, 82, 24, 8); Art.fillStroke(ctx, '#9be08a', 2.5);
+      ctx.fillStyle = OL; ctx.font = `bold 12px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('✓ Saved', VW - 51, VH - 23);
       ctx.globalAlpha = 1;
     }
@@ -511,73 +517,61 @@ const Game = {
     const sx = p.x - G.cam.x, sy = p.y - G.cam.y;
     ctx.fillStyle = `rgba(10,5,18,${Math.min(0.6, t)})`; ctx.fillRect(0, 0, VW, VH);
     // Girpy (until swallowed)
-    if (t < 0.85) Art.girpy(ctx, Object.assign({}, p, { x: sx, y: sy, z: 0, moving: false, invuln: 0, swingT: 0, weaponTier: 0, carrying: null }), G.time);
-    // dragon head swooping in
+    if (t < 0.85) Art.girpy(ctx, Object.assign({}, p, { x: sx, y: sy, z: 0, moving: false, invuln: 0, swingT: 0, weaponId: null, carrying: null }), G.time);
+    // the baby dragon swoops in and gobbles Girpy up
     const slide = U.ease(Math.min(1, t / 0.8));
-    const hx = U.lerp(VW + 200, sx + 40, slide), hy = sy - 30;
-    const open = t < 0.85 ? 1 : t < 1.0 ? 1 - (t - 0.85) / 0.15 : t < 1.15 ? (t - 1.0) / 0.3 : t < 1.3 ? 0.5 - (t - 1.15) / 0.3 : 0;
-    ctx.save(); ctx.translate(hx, hy); ctx.scale(-1, 1);
-    const jaw = open * 40;
-    ctx.fillStyle = '#57c27a'; ctx.strokeStyle = OL; ctx.lineWidth = 4;
-    // lower jaw
-    ctx.beginPath(); ctx.moveTo(-10, 10); ctx.lineTo(-120, 10 + jaw); ctx.quadraticCurveTo(-130, 40 + jaw, -100, 50 + jaw); ctx.lineTo(20, 50); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // upper head
-    ctx.beginPath(); ctx.moveTo(-10, 10); ctx.lineTo(-130, 0 - jaw); ctx.quadraticCurveTo(-140, -40 - jaw, -90, -60 - jaw * 0.5); ctx.quadraticCurveTo(0, -100, 60, -40); ctx.lineTo(40, 30); ctx.closePath(); ctx.fill(); ctx.stroke();
-    // teeth
-    ctx.fillStyle = '#fff';
-    for (let i = 0; i < 4; i++) {
-      ctx.beginPath(); ctx.moveTo(-110 + i * 25, 2 - jaw * 0.9); ctx.lineTo(-100 + i * 25, 2 - jaw * 0.9); ctx.lineTo(-105 + i * 25, 14 - jaw * 0.9); ctx.closePath(); ctx.fill();
+    const dx = U.lerp(VW + 220, sx + 70, slide);
+    const hop = t > 0.85 && t < 1.4 ? Math.abs(Math.sin((t - 0.85) * 12)) * 14 : 0;
+    Art.dragon(ctx, { x: dx, y: sy + 40, z: hop, face: -1, state: t < 0.85 ? 'roar' : 'idle', wing: 0.6, wingSide: 1, scale: 1.25 }, G.time);
+    if (t > 1.0) {
+      // happy full tummy
+      ctx.fillStyle = OL; ctx.font = `bold 26px ${FONT}`; ctx.textAlign = 'center';
+      ctx.fillText('*burp*', dx - 10, sy - 140);
     }
-    // eye
-    ctx.fillStyle = '#fff'; Art.ell(ctx, -30, -50, 16, 18); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1d1430'; Art.ell(ctx, -36, -48, 7, 9); ctx.fill();
-    ctx.restore();
     if (t > 0.85) {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const s = 1 + Math.max(0, 0.3 - (t - 0.85)) * 2;
       ctx.save(); ctx.translate(VW / 2, VH / 2 - 120); ctx.scale(s, s);
-      ctx.font = '900 64px "Baloo 2", system-ui';
+      ctx.font = `bold 64px ${FONT}`;
       ctx.strokeStyle = OL; ctx.lineWidth = 8; ctx.strokeText('CHOMP!', 0, 0);
       ctx.fillStyle = '#ffd23f'; ctx.fillText('CHOMP!', 0, 0);
       ctx.restore();
     }
     if (t > 1.6) {
-      ctx.fillStyle = '#fff'; ctx.font = '800 20px "Baloo 2", system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#fff'; ctx.font = `bold 20px ${FONT}`; ctx.textAlign = 'center';
       ctx.fillText('The baby dragon got hungry and gobbled up Girpy!', VW / 2, VH / 2 + 110);
-      ctx.fillStyle = '#ccc'; ctx.font = '700 16px "Baloo 2", system-ui';
+      ctx.fillStyle = '#ccc'; ctx.font = `bold 16px ${FONT}`;
       ctx.fillText('(Don\'t worry, Girpy is fine.) Restarting floor ' + G.floor + '…', VW / 2, VH / 2 + 140);
     }
   },
 
   renderTitle(ctx) {
     const VW = CONFIG.view.w, VH = CONFIG.view.h, t = G.time;
-    const g = ctx.createLinearGradient(0, 0, 0, VH);
-    g.addColorStop(0, '#2b1745'); g.addColorStop(1, '#5a2a5e');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-    // stars / sparkles
-    for (let i = 0; i < 40; i++) {
-      const x = (i * 197) % VW, y = (i * 83) % (VH * 0.6);
-      ctx.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(t + i));
-      Art.sparkle(ctx, x, y, 2 + (i % 3));
-    }
-    ctx.globalAlpha = 1;
-    // school silhouette
-    ctx.fillStyle = '#1b0f2a';
-    ctx.fillRect(80, 300, 800, 200); ctx.beginPath(); ctx.moveTo(60, 300); ctx.lineTo(480, 190); ctx.lineTo(900, 300); ctx.fill();
-    ctx.fillStyle = '#ffd23f';
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) if ((r * 9 + c) % 4 !== 1) { ctx.globalAlpha = 0.25 + 0.2 * Math.sin(t * 2 + r + c); ctx.fillRect(120 + c * 82, 320 + r * 50, 36, 26); }
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = '#2e1f3d'; ctx.fillRect(0, 500, VW, 100);
-    // characters
-    const dummy = (x, y, extra) => Object.assign({ x, y, z: 0, face: 1, anim: t, moving: true, invuln: 0, swingT: 0, weaponTier: 1, aimAngle: 0 }, extra);
-    ctx.save(); ctx.translate(250, 560); ctx.scale(2.2, 2.2);
-    Art.girpy(ctx, dummy(0, 0, { z: Math.max(0, Math.sin(t * 2.5) * 20) }), t);
+    // a sheet of drawing paper
+    ctx.fillStyle = '#fbf8ef'; ctx.fillRect(0, 0, VW, VH);
+    ctx.strokeStyle = 'rgba(90,140,220,0.22)'; ctx.lineWidth = 1.5;
+    for (let y = 40; y < VH; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(VW, y); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(230,80,90,0.35)'; ctx.beginPath(); ctx.moveTo(70, 0); ctx.lineTo(70, VH); ctx.stroke();
+    const dummy = (extra) => Object.assign({ x: 0, y: 0, z: 0, face: 1, anim: t, moving: false, invuln: 0, swingT: 0, weaponId: null, aimAngle: 0 }, extra);
+    // Girpy, big, like the top of the drawing
+    ctx.save(); ctx.translate(170, 360); ctx.scale(2.6, 2.6);
+    Art.girpy(ctx, dummy({ z: Math.max(0, Math.sin(t * 2.2) * 8) }), t);
     ctx.restore();
-    ctx.save(); ctx.translate(640, 565); ctx.scale(1.8, 1.8);
-    Art.enemy(ctx, { x: 0, y: 0, face: -1, anim: t, moving: true, type: 'brown', hp: 1, maxHp: 1, id: 1, state: 'chase', fork: true, bubbleT: 0 }, t);
-    Art.enemy(ctx, { x: 60, y: 4, face: -1, anim: t + 1, moving: true, type: 'red', hp: 1, maxHp: 1, id: 2, state: 'wander', bubbleT: 0 }, t);
+    // the weapons doodled underneath
+    const doodle = (fn, x, y, rot, s) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); fn(); ctx.restore(); };
+    doodle(() => Art.axe(ctx), 120, 520, -Math.PI / 2, 1.5);
+    doodle(() => Art.spear(ctx), 205, 470, -Math.PI / 2, 1.1);
+    doodle(() => Art.fork(ctx, 1, 18), 190, 560, -Math.PI / 2, 1.3);
+    doodle(() => Art.kunai(ctx), 285, 410, Math.PI / 2, 1.4);
+    doodle(() => Art.cleaver(ctx), 250, 540, -0.4, 1.3);
+    // the creatures
+    ctx.save(); ctx.translate(720, 575); ctx.scale(1.9, 1.9);
+    Art.enemy(ctx, { x: 0, y: 0, face: -1, anim: t, moving: false, type: 'brown', hp: 1, maxHp: 1, id: 1, state: 'wander', bubbleT: 0 }, t);
     ctx.restore();
-    ctx.save(); ctx.globalAlpha = 0.35; ctx.translate(860, 470); ctx.scale(0.8, 0.8);
+    ctx.save(); ctx.translate(560, 565); ctx.scale(1.9, 1.9);
+    Art.enemy(ctx, { x: 0, y: 0, face: -1, anim: t + 1, moving: false, type: 'red', hp: 1, maxHp: 1, id: 2, state: 'wander', bubbleT: 0 }, t);
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.95; ctx.translate(880, 575); ctx.scale(0.62, 0.62);
     Art.dragon(ctx, { x: 0, y: 0, face: -1, state: 'idle', wing: 0.4 + Math.sin(t * 2) * 0.3, wingSide: -1 }, t);
     ctx.restore();
   },

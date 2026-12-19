@@ -126,19 +126,27 @@ const World = {
 
   buildStart(floor) {
     const r = this.makeRoom('start', 'Starting Classroom', 'classroom', 20, 13, { safe: true, warm: true });
-    const W = r.W;
-    r.wallDecor.push({ type: 'blackboard', x: W / 2 - 120, w: 240, text: 'Welcome, Girpy!  Buy a fork →' });
-    r.wallDecor.push({ type: 'window', x: 50 }, { type: 'window', x: W - 110 }, { type: 'clock', x: W / 2 + 160 });
-    r.carpets.push({ x: 200, y: 2 * T + 110, w: 400, h: 190, color: CONFIG.floors[floor].pal.carpet });
+    const W = r.W, H = r.H;
+    // the classroom from Cassidy's drawing: yellow walls, pink curtains,
+    // chalk maths on the board, padlocked locker, radiator, magenta rug
+    r.wallDecor.push({ type: 'blackboard', x: W / 2 - 140, w: 280, text: 'x = √5 + 3²     MOX 6½ ?\nWHAT IS THE ANSWER,\nGIRPY!' });
+    r.wallDecor.push({ type: 'window', x: 50 }, { type: 'window', x: W - 116 }, { type: 'clock', x: W / 2 + 175 });
+    r.wallDecor.push({ type: 'poster', x: 150, seed: 2, rot: -0.08 }, { type: 'poster', x: W - 185, seed: 3, rot: 0.06 });
+    r.carpets.push({ x: 200, y: 2 * T + 110, w: 400, h: 180, color: '#5bb0f0' });
+    r.carpets.push({ x: W / 2 - 130, y: H - 98, w: 260, h: 54, color: '#c2337a' });
     const desk = this.addObj(r, 'teacherdesk', W / 2 - 45, 2 * T + 36, 90, 36, { low: true });
     this.addObj(r, 'shopbag', W / 2 - 12, desk.y + 12, 24, 14, { solid: false, lift: 30, act: 'shop' });
-    this.addObj(r, 'bookshelf', W - 140, 2 * T + 4, 100, 24);
+    this.addObj(r, 'bookshelf', W - 150, 2 * T + 4, 100, 24);
     this.addObj(r, 'plant', 40, 2 * T + 10, 34, 24);
-    this.addObj(r, 'desk', 120, 2 * T + 330, 56, 30, { low: true, paper: true });
-    this.addObj(r, 'desk', W - 180, 2 * T + 330, 56, 30, { low: true });
-    const colors = ['#3f7fd1', '#a05bd6', '#53b36a'];
+    this.addObj(r, 'radiator', W - 62, 2 * T + 120, 26, 74);
+    this.addObj(r, 'toybox', W - 160, 2 * T + 255, 52, 30);
+    this.addObj(r, 'locker', 40, H - 112, 36, 22, { act: 'hide', color: '#9aa6b1' });
+    this.addObj(r, 'locker', 78, H - 112, 36, 22, { act: 'hide', color: '#c2337a' });
+    this.addObj(r, 'desk', 150, 2 * T + 330, 56, 30, { low: true, paper: true });
+    this.addObj(r, 'desk', W - 220, 2 * T + 330, 56, 30, { low: true });
+    const colors = ['#3f7fd1', '#a05bd6', '#5cbf60'];
     for (let i = 0; i < 3; i++) {
-      this.addObj(r, 'sleepingbag', 50, 2 * T + 120 + i * 60, 74, 34, { solid: false, act: 'rest', movable: true, color: colors[i] });
+      this.addObj(r, 'sleepingbag', 50, 2 * T + 110 + i * 56, 74, 34, { solid: false, act: 'rest', movable: true, color: colors[i] });
     }
     this.addDig(r, 300, 2 * T + 170, 'carpet');
     this.addDig(r, 500, 2 * T + 240, 'carpet');
@@ -166,7 +174,7 @@ const World = {
     const r = this.makeRoom(id, name, 'classroom', 20, 13);
     const W = r.W, H = r.H;
     const bbx = doorSide === 'top' ? 60 : W / 2 - 100;
-    r.wallDecor.push({ type: 'blackboard', x: bbx, w: 200, text: U.pick(['3 × 4 = 12', 'A B C D E', 'Cats say meow', 'Homework: dig!', 'H₂O = water']) });
+    r.wallDecor.push({ type: 'blackboard', x: bbx, w: 200, text: U.pick(['3 × 4 = 12\nWHAT IS 7 × 8?', 'A B C D E\nF G H I J', 'Cats say meow\nDogs say woof', 'Homework:\nDIG FOR GOLD!', 'H₂O = water\nCO₂ = ?']) });
     if (doorSide !== 'top') r.wallDecor.push({ type: 'clock', x: W - 60 });
     this.wallBasics(r, floor, rng, [[bbx, bbx + 200]]);
     const tdY = doorSide === 'top' ? H - T / 2 - 70 : 2 * T + 30;

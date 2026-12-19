@@ -76,6 +76,11 @@ const CONFIG = {
     fork_iron:    { damage: 4,   cooldown: 0.21, range: 58, tier: 3, digSpeed: 1.5 },
     fork_gold:    { damage: 5.5, cooldown: 0.19, range: 60, tier: 4, digSpeed: 1.8 },
     fork_diamond: { damage: 8,   cooldown: 0.17, range: 64, tier: 5, digSpeed: 2.3 },
+    // extra weapons from Cassidy's drawing (they can't dig — only forks dig)
+    kunai:      { damage: 2.5, cooldown: 0.13, range: 50, tier: 0, digSpeed: 0 },
+    spear:      { damage: 4,   cooldown: 0.30, range: 86, tier: 0, digSpeed: 0 },
+    cleaver:    { damage: 5,   cooldown: 0.24, range: 56, tier: 0, digSpeed: 0 },
+    battle_axe: { damage: 9,   cooldown: 0.40, range: 70, tier: 0, digSpeed: 0 },
   },
 
   food: {
@@ -122,6 +127,10 @@ const CONFIG = {
     { out: 'fork_gold',    needs: { gold: 8 },    forkBelow: 4, table: true },
     { out: 'fork_diamond', needs: { diamond: 3 }, forkBelow: 5, table: true },
     { out: 'hideout_kit', needs: { wood: 6, iron: 2 }, table: true },
+    { out: 'kunai',      needs: { iron: 8, wood: 2 }, table: true },
+    { out: 'spear',      needs: { wood: 8, iron: 6 }, table: true },
+    { out: 'cleaver',    needs: { iron: 12, copper: 4 }, table: true },
+    { out: 'battle_axe', needs: { wood: 10, gold: 6, diamond: 1 }, table: true },
   ],
 
   // key needed to leave each floor
@@ -147,15 +156,15 @@ const CONFIG = {
 
   floors: {
     1: { name: 'Normal School', light: 1.0, music: 'f1',
-      pal: { wall: '#8fc3e0', wain: '#3f78a0', floor: '#d9cfbd', floor2: '#cfc4b0', boards: '#c99a62', boards2: '#b98a54', carpet: '#b8323a', trim: '#2b4f6b', door: '#b5743c' } },
-    2: { name: 'Christmas School', light: 0.92, music: 'f2',
-      pal: { wall: '#3f9a63', wain: '#a8323a', floor: '#e6ecef', floor2: '#d5dde2', boards: '#b58b5a', boards2: '#a47a4b', carpet: '#1f6e46', trim: '#f2f2f2', door: '#8a3b2a' } },
-    3: { name: 'Kitty Cat School', light: 0.74, music: 'f3',
-      pal: { wall: '#5b4a75', wain: '#2c2140', floor: '#7a6a8a', floor2: '#6e5e7e', boards: '#6b5373', boards2: '#5d4766', carpet: '#2a1d3a', trim: '#ffd23f', door: '#3b2a4f' } },
-    4: { name: 'Kitty Cat School (Lights Out)', light: 0.55, music: 'f4',
-      pal: { wall: '#3a2d4a', wain: '#1a1226', floor: '#55475f', floor2: '#4b3e55', boards: '#4f3d57', boards2: '#45344d', carpet: '#1d1428', trim: '#c6ff4f', door: '#2a1e38' } },
-    5: { name: 'Giant Kitty Cat Floor', light: 0.62, music: 'f5',
-      pal: { wall: '#2e1f3d', wain: '#120a1a', floor: '#463650', floor2: '#3d2e47', boards: '#463650', boards2: '#3d2e47', carpet: '#5a1e3a', trim: '#ff5fa2', door: '#24162f' } },
+      pal: { wall: '#ffe04a', ceil: '#a9a9a9', curtain: '#c2337a', wain: '#c2337a', floor: '#f7f2e6', floor2: '#ece5d3', boards: '#f3e2bd', boards2: '#ead5a8', carpet: '#c2337a', trim: '#151515', door: '#b0703a' } },
+    2: { name: 'Christmas School', light: 0.95, music: 'f2',
+      pal: { wall: '#5cbf60', ceil: '#eeeeee', curtain: '#d8322b', wain: '#d8322b', floor: '#f8f8f8', floor2: '#eaeef0', boards: '#efd3a6', boards2: '#e4c48f', carpet: '#2f8f46', trim: '#151515', door: '#8a3b2a' } },
+    3: { name: 'Kitty Cat School', light: 0.78, music: 'f3',
+      pal: { wall: '#a989db', ceil: '#5a5a5a', curtain: '#202020', wain: '#3d2c5a', floor: '#ece4f3', floor2: '#ddd2e8', boards: '#d9c4ae', boards2: '#ccb59c', carpet: '#3b2b55', trim: '#ffd23f', door: '#4a3566' } },
+    4: { name: 'Kitty Cat School (Lights Out)', light: 0.6, music: 'f4',
+      pal: { wall: '#7a5cad', ceil: '#3a3a3a', curtain: '#151515', wain: '#2a1d3a', floor: '#d8cfe3', floor2: '#cbc0d8', boards: '#b9a48d', boards2: '#ab957d', carpet: '#2a1d3a', trim: '#c6ff4f', door: '#2e2242' } },
+    5: { name: 'Giant Kitty Cat Floor', light: 0.66, music: 'f5',
+      pal: { wall: '#4b3566', ceil: '#262626', curtain: '#ff5fa2', wain: '#ff5fa2', floor: '#cdc2d8', floor2: '#c0b4cc', boards: '#a998b6', boards2: '#9d8bab', carpet: '#c2337a', trim: '#ff5fa2', door: '#24162f' } },
   },
 };
 
@@ -166,6 +175,10 @@ const ITEMS = {
   fork_iron:    { name: 'Iron Fork', type: 'weapon', desc: 'Solid iron prongs.' },
   fork_gold:    { name: 'Gold Fork', type: 'weapon', desc: 'Shiny and powerful.' },
   fork_diamond: { name: 'Diamond Fork', type: 'weapon', desc: 'The ultimate fork.' },
+  kunai:      { name: 'Kunai', type: 'weapon', desc: 'Super fast little blade. Can\'t dig.' },
+  spear:      { name: 'Double Spear', type: 'weapon', desc: 'Long reach, pointy at both ends. Can\'t dig.' },
+  cleaver:    { name: 'Cleaver', type: 'weapon', desc: 'Strong and quick. Can\'t dig.' },
+  battle_axe: { name: 'Battle Axe', type: 'weapon', desc: 'Huge damage, slower swing. Can\'t dig.' },
   wood:    { name: 'Wood Scraps', type: 'material', desc: 'Used for crafting.' },
   iron:    { name: 'Iron Scraps', type: 'material', desc: 'Used for keys and upgrades.' },
   copper:  { name: 'Copper Scraps', type: 'material', desc: 'Used for upgrades and keys.' },

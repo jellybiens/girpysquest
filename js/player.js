@@ -33,6 +33,7 @@ const Player = {
     if (p.speedT > 0) { p.speedT -= dt; if (p.speedT <= 0) p.speedMult = 1; }
     const w = this.weapon();
     p.weaponTier = w.tier;
+    p.weaponId = w.id === 'fists' ? null : w.id;
 
     // hunger
     const drain = C.hungerDrainPerSecond * (p.sprinting ? C.sprintHungerMultiplier : 1) * (p.hidden || room.safe ? 0.5 : 1);

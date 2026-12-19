@@ -78,112 +78,106 @@ const UI = {
   // ------------------------------------------------------------
   drawHUD(ctx) {
     const p = G.player, VW = CONFIG.view.w, VH = CONFIG.view.h;
+    const F = FONT;
     ctx.save();
     ctx.textBaseline = 'middle';
     // top-left: hearts, food, level
-    this.panel(ctx, 10, 10, 200, 80);
-    for (let i = 0; i < CONFIG.player.maxHearts; i++) Art.heart(ctx, 34 + i * 34, 16, 26, U.clamp(p.hearts - i, 0, 1));
-    ctx.fillStyle = '#fff'; ctx.font = '800 13px "Baloo 2", system-ui'; ctx.textAlign = 'left';
-    ctx.fillText(p.hearts + ' / 3', 128, 30);
-    // food bar
-    Art.drawIcon(ctx, 'burger', 26, 59, 22);
-    const fw = 110, fr = p.hunger / CONFIG.player.hungerMax;
-    ctx.fillStyle = 'rgba(0,0,0,0.5)'; Art.rr(ctx, 42, 52, fw, 12, 6); ctx.fill();
-    ctx.fillStyle = fr < 0.25 ? '#ff5a3d' : '#ffb03b'; Art.rr(ctx, 42, 52, Math.max(6, fw * fr), 12, 6); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '700 11px "Baloo 2", system-ui';
-    ctx.fillText(fr <= 0 ? 'STARVING!' : fr < 0.25 ? 'Hungry!' : 'Food', 158, 58);
-    // level + xp
+    this.panel(ctx, 10, 10, 206, 84);
+    for (let i = 0; i < CONFIG.player.maxHearts; i++) Art.heart(ctx, 36 + i * 34, 17, 26, U.clamp(p.hearts - i, 0, 1));
+    ctx.fillStyle = OL; ctx.font = `bold 17px ${F}`; ctx.textAlign = 'left';
+    ctx.fillText(p.hearts + ' / 3', 132, 31);
+    Art.drawIcon(ctx, 'burger', 28, 60, 24);
+    const fw = 104, fr = p.hunger / CONFIG.player.hungerMax;
+    Art.rr(ctx, 44, 53, fw, 13, 6); Art.fillStroke(ctx, '#ffffff', 2.2);
+    if (fr > 0.02) { Art.rr(ctx, 44, 53, Math.max(8, fw * fr), 13, 6); Art.fillStroke(ctx, fr < 0.25 ? '#ff6a4a' : '#ffb03b', 2.2); }
+    ctx.fillStyle = fr < 0.25 ? '#c0281f' : OL; ctx.font = `bold 15px ${F}`;
+    ctx.fillText(fr <= 0 ? 'STARVING!' : fr < 0.25 ? 'Hungry!' : 'Food', 154, 60);
     const need = CONFIG.xpForLevel(p.level);
-    ctx.font = '800 12px "Baloo 2", system-ui'; ctx.fillText('Lv ' + p.level, 20, 80);
-    ctx.fillStyle = 'rgba(0,0,0,0.5)'; Art.rr(ctx, 56, 76, 140, 7, 4); ctx.fill();
-    ctx.fillStyle = '#7af3ff'; Art.rr(ctx, 56, 76, Math.max(4, 140 * (p.xp / need)), 7, 4); ctx.fill();
+    ctx.fillStyle = OL; ctx.font = `bold 15px ${F}`; ctx.fillText('Lv ' + p.level, 20, 82);
+    Art.rr(ctx, 60, 77, 140, 9, 4); Art.fillStroke(ctx, '#ffffff', 2);
+    if (p.xp > 0) { Art.rr(ctx, 60, 77, Math.max(6, 140 * (p.xp / need)), 9, 4); Art.fillStroke(ctx, '#5bb0f0', 2); }
 
     // top-centre: floor + objective
     const obj = this.objective();
-    ctx.font = '700 13px "Baloo 2", system-ui';
-    const ow = Math.min(500, Math.max(300, ctx.measureText(obj).width + 30));
-    this.panel(ctx, VW / 2 - ow / 2, 10, ow, 50);
+    ctx.font = `16px ${F}`;
+    const ow = Math.min(520, Math.max(320, ctx.measureText(obj).width + 36));
+    this.panel(ctx, VW / 2 - ow / 2, 10, ow, 54);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffd23f'; ctx.font = '900 14px "Baloo 2", system-ui';
-    ctx.fillText(`Floor ${G.floor} · ${CONFIG.floors[G.floor].name} — ${G.room.name}${G.room.safe ? ' (safe)' : ''}`, VW / 2, 25);
-    ctx.fillStyle = '#fff'; ctx.font = '700 13px "Baloo 2", system-ui';
-    this.fitText(ctx, '▸ ' + obj, VW / 2, 45, ow - 20);
+    ctx.fillStyle = '#c2337a'; ctx.font = `bold 17px ${F}`;
+    this.fitText(ctx, `Floor ${G.floor} · ${CONFIG.floors[G.floor].name} — ${G.room.name}${G.room.safe ? ' (safe)' : ''}`, VW / 2, 27, ow - 20);
+    ctx.fillStyle = OL; ctx.font = `16px ${F}`;
+    this.fitText(ctx, '▸ ' + obj, VW / 2, 48, ow - 20);
 
     // top-right: coins
-    this.panel(ctx, VW - 130, 10, 120, 40);
-    Art.drawIcon(ctx, 'coin', VW - 108, 30, 26);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#ffd23f'; ctx.font = '900 20px "Baloo 2", system-ui';
-    ctx.fillText(p.coins, VW - 88, 31);
-    ctx.fillStyle = '#ccc'; ctx.font = '700 10px "Baloo 2", system-ui'; ctx.fillText('coins', VW - 50, 33);
+    this.panel(ctx, VW - 132, 10, 122, 42);
+    Art.drawIcon(ctx, 'coin', VW - 110, 31, 28);
+    ctx.textAlign = 'left'; ctx.fillStyle = OL; ctx.font = `bold 24px ${F}`;
+    ctx.fillText(p.coins, VW - 90, 32);
+    ctx.fillStyle = '#555'; ctx.font = `14px ${F}`; ctx.fillText('coins', VW - 52, 34);
 
-    // toasts (resource notifications)
-    let ty = 60;
+    // toasts
+    let ty = 62;
     for (const t of this.toasts) {
       ctx.globalAlpha = Math.min(1, t.t * 2);
-      ctx.font = '700 13px "Baloo 2", system-ui';
-      const w = Math.min(340, ctx.measureText(t.text).width + (t.icon ? 40 : 20));
-      const col = { good: '#2e9150', warn: '#b8323a', coin: '#9a7414', level: '#5b3fd1', info: '#2a2240' }[t.kind] || '#2a2240';
-      ctx.fillStyle = col; Art.rr(ctx, VW - 10 - w, ty, w, 26, 8); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1.5; ctx.stroke();
-      if (t.icon) Art.drawIcon(ctx, t.icon, VW - w + 4, ty + 13, 20);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
-      this.fitText(ctx, t.text, VW - 10 - w + (t.icon ? 30 : 10), ty + 14, w - (t.icon ? 36 : 16), 'left');
+      ctx.font = `bold 15px ${F}`;
+      const w = Math.min(340, ctx.measureText(t.text).width + (t.icon ? 42 : 22));
+      const col = { good: '#9be08a', warn: '#ff9b8f', coin: '#ffe04a', level: '#c8b3ff', info: '#ffffff' }[t.kind] || '#ffffff';
+      Art.rr(ctx, VW - 10 - w, ty, w, 27, 8); Art.fillStroke(ctx, col, 2.5);
+      if (t.icon) Art.drawIcon(ctx, t.icon, VW - w + 5, ty + 13.5, 22);
+      ctx.fillStyle = OL;
+      this.fitText(ctx, t.text, VW - 10 - w + (t.icon ? 32 : 11), ty + 14.5, w - (t.icon ? 38 : 18), 'left');
       ctx.globalAlpha = 1;
-      ty += 31;
+      ty += 32;
     }
 
     // tip banner
     if (this.tipMsg) {
       ctx.globalAlpha = Math.min(1, this.tipMsg.t * 2);
-      ctx.font = '700 14px "Baloo 2", system-ui';
-      const lines = this.wrap(ctx, '💡 ' + this.tipMsg.text, 520);
-      const h = 14 + lines.length * 19;
-      const tyy = VH - 104 - h - (Boss.b && G.room.type === 'arena' ? 50 : 0);
-      ctx.fillStyle = 'rgba(255,240,170,0.96)'; Art.rr(ctx, VW / 2 - 280, tyy, 560, h, 10); ctx.fill();
-      ctx.strokeStyle = OL; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = '#2a1d0a'; ctx.textAlign = 'center';
-      lines.forEach((l, i) => ctx.fillText(l, VW / 2, tyy + 17 + i * 19));
+      ctx.font = `17px ${F}`;
+      const lines = this.wrap(ctx, '★ ' + this.tipMsg.text, 520);
+      const h = 14 + lines.length * 21;
+      const tyy = VH - 108 - h - (Boss.b && G.room.type === 'arena' ? 50 : 0);
+      Art.rr(ctx, VW / 2 - 280, tyy, 560, h, 10); Art.fillStroke(ctx, '#fff3a6', 3);
+      ctx.fillStyle = OL; ctx.textAlign = 'center';
+      lines.forEach((l, i) => ctx.fillText(l, VW / 2, tyy + 18 + i * 21));
       ctx.globalAlpha = 1;
     }
 
     // boss bar
     const b = Boss.b;
     if (b && G.room.type === 'arena' && b.state !== 'sleep') {
-      const bw = 460, bx = VW / 2 - bw / 2, by = VH - 112;
-      this.panel(ctx, bx - 10, by - 22, bw + 20, 44);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '900 13px "Baloo 2", system-ui';
-      ctx.fillText('GIANT BABY DRAGON' + (b.state === 'recover' ? '  — DIZZY! Hit it now!' : ''), VW / 2, by - 9);
-      ctx.fillStyle = 'rgba(0,0,0,0.6)'; Art.rr(ctx, bx, by, bw, 14, 7); ctx.fill();
-      ctx.fillStyle = '#ff3b5c'; Art.rr(ctx, bx, by, Math.max(0, bw * (b.hp / b.maxHp)), 14, 7); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; Art.rr(ctx, bx, by, bw, 14, 7); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
-      ctx.fillRect(bx + bw * 0.66, by, 2, 14); ctx.fillRect(bx + bw * 0.33, by, 2, 14);
+      const bw = 460, bx = VW / 2 - bw / 2, by = VH - 116;
+      this.panel(ctx, bx - 10, by - 24, bw + 20, 46);
+      ctx.fillStyle = OL; ctx.textAlign = 'center'; ctx.font = `bold 16px ${F}`;
+      ctx.fillText('GIANT BABY DRAGON' + (b.state === 'recover' ? '  — DIZZY! Hit it now!' : ''), VW / 2, by - 10);
+      Art.rr(ctx, bx, by, bw, 14, 6); Art.fillStroke(ctx, '#fff', 2.5);
+      if (b.hp > 0) { Art.rr(ctx, bx, by, Math.max(8, bw * (b.hp / b.maxHp)), 14, 6); Art.fillStroke(ctx, '#e8322f', 2.5); }
+      ctx.fillStyle = OL; ctx.fillRect(bx + bw * 0.66, by, 2, 14); ctx.fillRect(bx + bw * 0.33, by, 2, 14);
     }
 
     this.drawHotbar(ctx);
 
-    // eating progress
     if (p.eatT > 0) {
       const r = p.eatT / CONFIG.player.eatHoldSeconds;
-      const sx = p.x - G.cam.x, sy = p.y - G.cam.y - 80;
-      ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = '#7bd389'; ctx.beginPath(); ctx.arc(sx, sy, 14, -Math.PI / 2, -Math.PI / 2 + r * Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = '800 11px "Baloo 2", system-ui'; ctx.textAlign = 'center'; ctx.fillText('eating…', sx, sy + 24);
+      const sx = p.x - G.cam.x, sy = p.y - G.cam.y - 92;
+      ctx.strokeStyle = OL; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#5cbf60'; ctx.beginPath(); ctx.arc(sx, sy, 14, -Math.PI / 2, -Math.PI / 2 + r * Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = OL; ctx.font = `bold 14px ${F}`; ctx.textAlign = 'center'; ctx.fillText('eating…', sx, sy + 26);
     }
-    // dig progress
     if (p.dig) {
       const r = p.dig.t / p.dig.dur;
-      const sx = p.x - G.cam.x, sy = p.y - G.cam.y - 80;
-      ctx.fillStyle = 'rgba(0,0,0,0.6)'; Art.rr(ctx, sx - 30, sy, 60, 10, 5); ctx.fill();
-      ctx.fillStyle = '#ffd23f'; Art.rr(ctx, sx - 30, sy, 60 * r, 10, 5); ctx.fill();
+      const sx = p.x - G.cam.x, sy = p.y - G.cam.y - 92;
+      Art.rr(ctx, sx - 30, sy, 60, 11, 5); Art.fillStroke(ctx, '#fff', 2.5);
+      if (r > 0.05) { Art.rr(ctx, sx - 30, sy, 60 * r, 11, 5); Art.fillStroke(ctx, '#ffe04a', 2.5); }
     }
     ctx.restore();
   },
 
   hotbarRect() {
-    const s = 54, gap = 6, n = 8;
+    const s = 54, gap = 0, n = 8;
     const w = n * s + (n - 1) * gap;
-    return { x: CONFIG.view.w / 2 - w / 2, y: CONFIG.view.h - s - 12, s, gap, w };
+    return { x: CONFIG.view.w / 2 - w / 2, y: CONFIG.view.h - s - 14, s, gap, w };
   },
   hotbarSlotAt(mx, my) {
     const h = this.hotbarRect();
@@ -192,70 +186,68 @@ const UI = {
     return -1;
   },
 
+  // hotbar drawn like the row of hand-drawn boxes in the picture
   drawHotbar(ctx) {
     const h = this.hotbarRect();
-    ctx.fillStyle = 'rgba(20,14,30,0.7)'; Art.rr(ctx, h.x - 8, h.y - 8, h.w + 16, h.s + 16, 12); ctx.fill();
+    const F = FONT;
+    Art.rr(ctx, h.x, h.y, h.w, h.s, 3); Art.fillStroke(ctx, '#ffffff', 3.5);
     for (let i = 0; i < 8; i++) {
       const x = h.x + i * (h.s + h.gap), sel = i === Inv.selected;
-      ctx.fillStyle = sel ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.08)';
-      Art.rr(ctx, x, h.y, h.s, h.s, 8); ctx.fill();
-      ctx.lineWidth = sel ? 4 : 2; ctx.strokeStyle = sel ? '#ffe14d' : 'rgba(255,255,255,0.35)'; ctx.stroke();
+      if (sel) { Art.rr(ctx, x + 4, h.y + 4, h.s - 8, h.s - 8, 4); Art.fillStroke(ctx, '#ffe04a', 0); }
+      if (i > 0) Art.line(ctx, x, h.y, x, h.y + h.s, 3.5);
       const s = Inv.slots[i];
       if (s) {
-        Art.drawIcon(ctx, s.id, x + h.s / 2, h.y + h.s / 2, 40);
-        if (s.n > 1) { ctx.fillStyle = '#fff'; ctx.font = '900 13px "Baloo 2", system-ui'; ctx.textAlign = 'right'; ctx.strokeStyle = OL; ctx.lineWidth = 3; ctx.strokeText(s.n, x + h.s - 4, h.y + h.s - 9); ctx.fillText(s.n, x + h.s - 4, h.y + h.s - 9); }
-      } else if (i === Inv.selected) {
+        Art.drawIcon(ctx, s.id, x + h.s / 2, h.y + h.s / 2, 42);
+        if (s.n > 1) { ctx.font = `bold 15px ${F}`; ctx.textAlign = 'right'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.strokeText(s.n, x + h.s - 5, h.y + h.s - 10); ctx.fillStyle = OL; ctx.fillText(s.n, x + h.s - 5, h.y + h.s - 10); }
+      } else if (sel) {
         Art.drawIcon(ctx, 'fist', x + h.s / 2, h.y + h.s / 2, 28);
       }
-      ctx.fillStyle = sel ? '#ffe14d' : 'rgba(255,255,255,0.7)'; ctx.font = '800 11px "Baloo 2", system-ui'; ctx.textAlign = 'left';
-      ctx.fillText(i + 1, x + 5, h.y + 9);
+      ctx.fillStyle = sel ? '#c2337a' : '#777'; ctx.font = `bold 13px ${F}`; ctx.textAlign = 'left';
+      ctx.fillText(i + 1, x + 5, h.y + 10);
     }
-    // selected item name
+    if (Inv.selected >= 0) {
+      const x = h.x + Inv.selected * h.s;
+      Art.rr(ctx, x - 1, h.y - 1, h.s + 2, h.s + 2, 4); ctx.strokeStyle = '#c2337a'; ctx.lineWidth = 4; ctx.stroke();
+    }
     const s = Inv.selectedItem();
     const label = s ? ITEMS[s.id].name + (ITEMS[s.id].type === 'food' ? ' — hold click / F to eat' : ITEMS[s.id].type === 'placeable' ? ' — click to place' : '') : 'Fists';
-    ctx.font = '800 13px "Baloo 2", system-ui'; ctx.textAlign = 'center';
-    ctx.strokeStyle = OL; ctx.lineWidth = 4; ctx.strokeText(label, CONFIG.view.w / 2, h.y - 18);
-    ctx.fillStyle = '#fff'; ctx.fillText(label, CONFIG.view.w / 2, h.y - 18);
+    ctx.font = `bold 17px ${F}`; ctx.textAlign = 'center';
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText(label, CONFIG.view.w / 2, h.y - 14);
+    ctx.fillStyle = OL; ctx.fillText(label, CONFIG.view.w / 2, h.y - 14);
   },
 
-  // world-space interaction prompt + glow
   drawPrompt(ctx, time) {
     const c = Interact.current;
     if (!c || G.state !== 'play') return;
-    // subtle glowing outline
-    const pulse = 0.55 + 0.35 * Math.sin(time * 5);
+    const pulse = 0.55 + 0.4 * Math.sin(time * 5);
     ctx.save();
-    ctx.strokeStyle = `rgba(255,236,140,${pulse})`;
-    ctx.shadowColor = 'rgba(255,230,120,0.9)'; ctx.shadowBlur = 12; ctx.lineWidth = 3;
+    ctx.strokeStyle = `rgba(255,224,74,${pulse})`;
+    ctx.lineWidth = 5; ctx.setLineDash([9, 6]);
     if (c.rect) {
       const r = c.rect, H = { locker: 82, vending: 94, bookshelf: 86, hideout: 48, crafting_table: 32, nook: 74, shopbag: 30 }[r.type] || 6;
-      Art.rr(ctx, r.x - 4, r.y - H - (r.lift || 0) - 4, r.w + 8, r.h + H + 8, 8); ctx.stroke();
+      Art.rr(ctx, r.x - 5, r.y - H - (r.lift || 0) - 5, r.w + 10, r.h + H + 10, 8); ctx.stroke();
     } else if (c.door) {
       const d = c.door;
-      if (d.side === 'top') { Art.rr(ctx, d.x - 36, 2 * T - 80, 72, 82, 6); ctx.stroke(); }
-      else { Art.rr(ctx, d.x - 36, G.room.H - T / 2 - 14, 72, 30, 6); ctx.stroke(); }
+      if (d.side === 'top') { Art.rr(ctx, d.x - 37, 2 * T - 78, 74, 80, 6); ctx.stroke(); }
+      else { Art.rr(ctx, d.x - 37, G.room.H - T / 2 - 15, 74, 32, 6); ctx.stroke(); }
     } else if (c.dig) {
-      Art.ell(ctx, c.dig.x, c.dig.y, 20, 10); ctx.stroke();
-    } else { Art.ell(ctx, c.x, c.y + 20, 16, 8); ctx.stroke(); }
+      ctx.beginPath(); ctx.ellipse(c.dig.x, c.dig.y, 20, 10, 0, 0, 7); ctx.stroke();
+    } else { ctx.beginPath(); ctx.ellipse(c.x, c.y + 20, 16, 8, 0, 0, 7); ctx.stroke(); }
     ctx.restore();
-    // prompt pill
-    const key = Input.touch.active ? 'E' : 'E';
-    const text = c.label;
     ctx.save();
-    ctx.font = '800 13px "Baloo 2", system-ui';
+    ctx.font = `bold 16px ${FONT}`;
+    const text = c.label;
     const tw = ctx.measureText(text).width;
-    const w = tw + 46, x = U.clamp(c.x - w / 2, G.cam.x + 8, G.cam.x + CONFIG.view.w - w - 8), y = Math.max(G.cam.y + 100, c.y - 34);
-    ctx.fillStyle = 'rgba(20,14,30,0.9)'; Art.rr(ctx, x, y, w, 26, 13); ctx.fill();
-    ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#ffe14d'; Art.rr(ctx, x + 4, y + 3, 22, 20, 5); ctx.fill();
-    ctx.fillStyle = OL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(key, x + 15, y + 13.5);
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(text, x + 33, y + 13.5);
+    const w = tw + 48, x = U.clamp(c.x - w / 2, G.cam.x + 8, G.cam.x + CONFIG.view.w - w - 8), y = Math.max(G.cam.y + 104, c.y - 36);
+    Art.rr(ctx, x, y, w, 28, 12); Art.fillStroke(ctx, '#ffffff', 3);
+    Art.rr(ctx, x + 5, y + 4, 22, 20, 5); Art.fillStroke(ctx, '#ffe04a', 2);
+    ctx.fillStyle = OL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('E', x + 16, y + 14.5);
+    ctx.textAlign = 'left'; ctx.fillText(text, x + 34, y + 14.5);
     ctx.restore();
   },
 
   panel(ctx, x, y, w, h) {
-    ctx.fillStyle = 'rgba(20,14,30,0.72)'; Art.rr(ctx, x, y, w, h, 10); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1.5; ctx.stroke();
+    Art.rr(ctx, x, y, w, h, 10); Art.fillStroke(ctx, 'rgba(255,253,246,0.95)', 3);
   },
   fitText(ctx, text, x, y, maxW, align) {
     let t = text;

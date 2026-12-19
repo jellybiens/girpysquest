@@ -54,7 +54,7 @@ const Inv = {
 
   selectedItem() { return this.slots[this.selected]; },
 
-  forks() { return this.slots.filter((s) => s && ITEMS[s.id].type === 'weapon'); },
+  forks() { return this.slots.filter((s) => s && s.id.startsWith('fork')); },
   bestFork() {
     let best = null;
     for (const s of this.forks()) if (!best || CONFIG.weapons[s.id].tier > CONFIG.weapons[best].tier) best = s.id;

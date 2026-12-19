@@ -4,6 +4,8 @@ A cartoon 2.5D top-down adventure game for the browser. Guide **Girpy**, the bla
 
 It's built with plain HTML, CSS and JavaScript (Canvas 2D and the Web Audio API). There are no libraries, no build step and no image or sound files: all artwork is drawn in code and all music and sound effects are synthesised live as chiptune.
 
+**Art style:** everything is drawn to look like Cassidy's original marker drawing. That means thick wobbly black outlines, coloured-in marker streaks, and Girpy with a big round head, spiky hair, sleepy eyes and a black suit. It also covers the shaggy brown monster, the hooded red-caped creature, the yellow classroom with pink curtains, and the row of hand-drawn hotbar boxes. The menus look like paper cards on a sheet of lined drawing paper and use a handwritten font (Patrick Hand).
+
 ---
 
 ## Contents
@@ -208,6 +210,12 @@ The hotbar has 8 slots and the backpack holds 24 in total (slots 1–8 are the h
 | Iron Fork | 4 | 0.21 s | ×1.5 |
 | Gold Fork | 5.5 | 0.19 s | ×1.8 |
 | Diamond Fork | 8 | 0.17 s | ×2.3 |
+| Kunai | 2.5 | 0.13 s | can't dig |
+| Double Spear | 4 (long reach) | 0.30 s | can't dig |
+| Cleaver | 5 | 0.24 s | can't dig |
+| Battle Axe | 9 | 0.40 s | can't dig |
+
+The Kunai, Double Spear, Cleaver and Battle Axe come from Cassidy's drawing and are crafted at a Crafting Table. Only forks can dig, so keep one in your backpack.
 
 ### Food
 
@@ -253,6 +261,10 @@ The Crafting Table itself is made by hand from the backpack. Everything else nee
 | Gold Fork | any weaker fork + 8 gold |
 | Diamond Fork | any weaker fork + 3 diamonds |
 | Hideout Kit | 6 wood + 2 iron |
+| Kunai | 8 iron + 2 wood |
+| Double Spear | 8 wood + 6 iron |
+| Cleaver | 12 iron + 4 copper |
+| Battle Axe | 10 wood + 6 gold + 1 diamond |
 
 Upgrades keep your fork in the same slot and make it stronger. For example, Fork + Gold = Gold Fork. You can't craft anything you don't have the materials for.
 
@@ -346,7 +358,7 @@ js/
   config.js         all tunable values and item definitions
   util.js           math helpers, seeded random, keyboard/mouse/touch input
   audio.js          chiptune synth: sound effects and per-floor music
-  art.js            procedural cartoon art: characters, dragon, furniture, rooms, icons
+  art.js            marker-style art: wobbly outlines, characters, dragon, weapons, furniture, rooms, icons
   world.js          floor and room builder, doors, collisions, line of sight, BFS pathfinding
   inventory.js      hotbar and backpack, crafting, loot rolls
   player.js         movement, jumping, attacks, digging, eating, hiding, XP
@@ -368,4 +380,4 @@ js/
 
 ## Browser support
 
-Any modern desktop browser (Chrome, Edge, Firefox, Safari) works, as do phones and tablets in landscape. No internet connection is needed once the files are loaded. The only thing it fetches is the Baloo 2 font from Google Fonts, and it falls back to a system font without it.
+Any modern desktop browser (Chrome, Edge, Firefox, Safari) works, as do phones and tablets in landscape. No internet connection is needed once the files are loaded. The only thing it fetches is the Patrick Hand font from Google Fonts, and it falls back to a system font without it.
