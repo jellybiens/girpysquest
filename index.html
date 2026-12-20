@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Gurpy</title>
 <meta name="claude:search" content="Gurpy is a hand-drawn, marker-style 2.5D top-down adventure game played in the browser. You guide a black-suited hero with a big round head and spiky hair through a spooky five-floor school, digging for treasure, crafting keys and fork upgrades, hiding from creatures in lockers, and finally battling a giant baby dragon. It has chiptune music, a Minecraft-style hotbar, crafting, saving and touch controls.">
+<meta name="theme-color" content="#ffe04a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gurpy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -44,5 +52,11 @@
 <script src="js/ui.js"></script>
 <script src="js/save.js"></script>
 <script src="js/game.js"></script>
+<script>
+// install as an app (PWA) when served over https or localhost, e.g. GitHub Pages
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
 </body>
 </html>

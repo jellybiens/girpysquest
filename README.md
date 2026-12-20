@@ -48,6 +48,28 @@ You can also host it on GitHub Pages or any static host. It only needs the files
 
 ---
 
+## Install as an app (PWA) with GitHub Pages
+
+The game is a Progressive Web App. Once it's on GitHub Pages it can be installed to a phone, tablet or computer home screen and played offline.
+
+1. On GitHub open **Settings → Pages**.
+2. Under **Build and deployment** choose **Source: Deploy from a branch**.
+3. Pick branch **`main`** and folder **`/ (root)`**, then **Save**.
+4. After a minute the game is live at **https://jellybiens.github.io/girpysquest/**. The entry point is `index.html` in the repo root.
+5. Open that link and use **Install app** (Chrome, Edge) or **Share → Add to Home Screen** (Safari on iPhone and iPad).
+
+PWA files:
+
+| File | Purpose |
+|---|---|
+| `index.html` | Entry point. Links the manifest and icons, and registers the service worker. |
+| `manifest.webmanifest` | App name, icons, colours, fullscreen landscape display |
+| `sw.js` | Service worker. Caches the game for offline play. |
+| `icons/` | App icons drawn from the game's own Gurpy art (192, 512, maskable 512, Apple touch, favicon) |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+All paths are relative, so the game works from the `/girpysquest/` sub-path or any other folder. **When you change game files, bump `VERSION` at the top of `sw.js`** (for example `gurpy-v2`) so installed copies pick up the update.
+
 ## Controls
 
 ### Keyboard and mouse

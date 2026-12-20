@@ -1,0 +1,19 @@
+{
+  "name": "Gurpy's Quest",
+  "short_name": "Gurpy",
+  "description": "A hand-drawn browser adventure: dig, craft, hide and battle a giant baby dragon across a spooky five-floor school.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#fbf8ef",
+  "theme_color": "#ffe04a",
+  "categories": ["games", "kids", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
