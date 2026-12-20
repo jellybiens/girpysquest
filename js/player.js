@@ -37,13 +37,23 @@ const Player = {
 
     // hunger
     const drain = C.hungerDrainPerSecond * (p.sprinting ? C.sprintHungerMultiplier : 1) * (p.hidden || room.safe ? 0.5 : 1);
+    const before = p.hunger;
     p.hunger = Math.max(0, p.hunger - drain * dt);
+    const hasFood = Inv.slots.some((s) => s && ITEMS[s.id].type === 'food');
+    const eatHow = Input.touch.active ? 'hold the green Eat button' : 'hold F';
+    if (before >= 25 && p.hunger < 25) {
+      Sound.sfx('growl');
+      UI.toast(hasFood ? 'Gurpy is getting hungry! ' + eatHow + ' to eat.' : 'Gurpy is getting hungry! Find food or visit the vending machines.', 'warn', 'burger');
+    }
+    if (before > 0 && p.hunger <= 0) {
+      UI.tip('starving', 'Gurpy\'s food bar is empty, so he loses ½ heart every few seconds until he eats. ' + (hasFood ? 'To eat, ' + eatHow + '.' : 'Grab snacks around the school or from the cafeteria vending machines.'));
+    }
     if (p.hunger <= 0) {
       p.starveT += dt;
       if (p.starveT >= C.starvingDamageInterval) {
         p.starveT = 0;
-        UI.toast('Gurpy is starving! Eat something!', 'warn');
-        this.hurt(C.starvingDamage, p.x, p.y, true);
+        UI.toast(hasFood ? 'Starving! ' + eatHow + ' to eat!' : 'Starving! Find some food!', 'warn', 'burger');
+        this.hurt(C.starvingDamage, p.x, p.y, true, true);
       }
     } else p.starveT = 0;
 
@@ -240,11 +250,19 @@ const Player = {
     Save.save(false);
   },
 
-  hurt(amount, sx, sy, ignoreInvuln) {
+  hurt(amount, sx, sy, ignoreInvuln, starving) {
     const p = G.player;
     if (G.state !== 'play' || p.hearts <= 0) return;
     if (!ignoreInvuln && p.invuln > 0) return;
     p.hearts = Math.max(0, Math.round((p.hearts - amount) * 2) / 2);
+    if (starving) {
+      // hunger damage: no knockback or shake, so it never feels like a hidden attacker
+      Sound.sfx('growl');
+      G.hurtFlash = 0.2;
+      FX.float(p.x, p.y - 64, 'Hungry! -' + amount + ' ♥', '#ff8a3d');
+      if (p.hearts <= 0) Game.die();
+      return;
+    }
     p.invuln = CONFIG.player.invulnSeconds;
     p.dig = null; p.eatT = 0;
     const a = Math.atan2(p.y - sy, p.x - sx);

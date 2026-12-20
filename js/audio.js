@@ -130,6 +130,7 @@ const Sound = {
       case 'error': s.tone(160, 0.18, { vol: 0.15, type: 'square' }); break;
       case 'select': s.tone(1046, 0.03, { vol: 0.06 }); break;
       case 'rest': [392, 330, 262].forEach((f, i) => s.tone(f, 0.35, { vol: 0.1, delay: i * 0.25, type: 'triangle' })); break;
+      case 'growl': s.tone(95, 0.35, { slide: 0.7, vol: 0.18, type: 'sawtooth' }); s.tone(80, 0.3, { slide: 1.3, vol: 0.14, type: 'triangle', delay: 0.3 }); break;
       case 'click': s.tone(700, 0.04, { vol: 0.08 }); break;
     }
   },

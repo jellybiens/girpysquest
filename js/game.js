@@ -437,6 +437,15 @@ const Game = {
     ctx.fillStyle = pal.wain; ctx.fillRect(0, room.H - T / 2, room.W, T / 2);
     ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, room.H - T / 2, room.W, 3);
     for (const d of room.doors) if (d.side === 'bottom') Art.door(ctx, d, room, pal, false, t);
+    // hungry thought bubble over Gurpy
+    if (p.hunger < 25 && !p.hidden && G.state === 'play') {
+      const bx = p.x + 26, by = p.y - p.z - 96 + Math.sin(G.time * 3) * 2;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = OL; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x + 12, p.y - p.z - 76, 3, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x + 18, p.y - p.z - 84, 4.5, 0, 7); ctx.fill(); ctx.stroke();
+      Art.ell(ctx, bx, by, 17, 14); Art.fillStroke(ctx, p.hunger <= 0 ? '#ffd0c8' : '#ffffff', 2.5);
+      Art.drawIcon(ctx, 'burger', bx, by, 22);
+    }
     if (p.sleepT > 0) { ctx.fillStyle = '#bfe9ff'; ctx.font = `bold 18px ${FONT}`; ctx.fillText('Z z z', p.x + 10, p.y - 70 - (1.6 - p.sleepT) * 20); }
     UI.drawPrompt(ctx, t);
     ctx.restore();
