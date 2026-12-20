@@ -332,13 +332,13 @@ const UI = {
   view_controls() {
     const rows = [
       ['W A S D / Arrows', 'Move'], ['Shift', 'Sprint (outrun enemies)'], ['Space', 'Jump (over desks and shockwaves)'],
-      ['E or left click', 'Interact: doors, lockers, shop, dig, rest, craft'], ['R', 'Pick up / put down sleeping bags, tables, hideouts'],
-      ['Left click', 'Interact (like E) when something is in reach, otherwise attack / use item'], ['Hold F', 'Eat (selected food, or the first food you carry)'], ['Hold click', 'Eat when food is selected in the hotbar'], ['1 – 8 / Mouse wheel', 'Select hotbar slot'],
+      ['E', 'Interact: doors, lockers, shop, dig, rest, craft'], ['F or left click', 'Use the selected item: attack, place, or hold to eat food'], ['R', 'Pick up / put down sleeping bags, tables, hideouts'],
+      ['1 – 8 / Mouse wheel', 'Select hotbar slot'],
       ['I or B', 'Backpack & crafting recipes'], ['M', 'School map'], ['Esc', 'Pause menu'],
     ];
     return `<h2>Controls</h2>
       <table class="keys">${rows.map(([k, a]) => `<tr><td><kbd>${k}</kbd></td><td>${a}</td></tr>`).join('')}</table>
-      <p class="note">On a touchscreen: joystick to move (push all the way to sprint), and buttons for attack, E, jump, R, Eat (hold), bag and pause.</p>
+      <p class="note">On a touchscreen: joystick to move (push all the way to sprint), <b>Jump</b> (Space), <b>Use</b> (F) and <b>Interact</b> (E). Tap a hotbar box to pick an item. ❚❚ opens the menu with the backpack and map. A left click also interacts when something is in reach.</p>
       <button data-act="back">Back</button>`;
   },
 
@@ -439,7 +439,7 @@ const UI = {
       ['Moving', 'Walk with <kbd>WASD</kbd> or the arrow keys. Hold <kbd>Shift</kbd> to sprint, which is faster than any enemy. <kbd>Space</kbd> jumps about a doorway high, so you can hop over desks and tables.'],
       ['Combat', 'Click to attack toward the mouse. Fists are weak, so buy a <b>Fork</b>! Brown creatures and red-caped creatures do ½ heart, or 1 full heart if they carry a fork. Pick up bent forks lying around so enemies can\'t grab them.'],
       ['Digging', 'With a fork, stand on a <b>sparkly floor spot</b> and press <kbd>E</kbd> to dig. You can find coins, wood, iron, copper, gold and even diamonds. Dug spots refill after a few minutes.'],
-      ['Backpack', 'Press <kbd>B</kbd> or <kbd>I</kbd> to open your black backpack. Slots 1–8 are your hotbar; pick one with the number keys. To eat, <b>hold</b> <kbd>F</kbd> (or the green <b>Eat</b> button on a touchscreen), or select food and hold click. Keep your food bar up!'],
+      ['Backpack', 'Press <kbd>B</kbd> or <kbd>I</kbd> to open your black backpack. Slots 1–8 are your hotbar; pick one with the number keys. To eat, select food in the hotbar and <b>hold</b> <kbd>F</kbd>, the left mouse button, or the <b>Use</b> button. Keep your food bar up!'],
       ['Crafting', 'Collect <b>15 wood</b> and craft a Crafting Table in your backpack. Click it in the hotbar to place it, then press <kbd>E</kbd> next to it to craft keys and fork upgrades.'],
       ['Floors', 'Each floor has a <b>Safe Room</b> at the end of the corridor with a locked staircase. Craft that floor\'s key and reach the required level to climb. Floor 1 needs the Iron Key (20 iron) and Level 15.'],
       ['Staying safe', 'Hide in <b>lockers</b> with <kbd>E</kbd> so enemies lose track of you. Safe rooms keep enemies out, and you can rest on sleeping bags there. If you faint, restart the floor or pay 25 coins to revive.'],

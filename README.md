@@ -80,9 +80,7 @@ All paths are relative, so the game works from the `/girpysquest/` sub-path or a
 | **Shift** | Sprint (faster than any enemy) |
 | **Space** | Jump. Clears desks, tables and the boss's shockwaves. Press twice for a double jump once you own Bouncy Boots. |
 | **E** | Interact with whatever is in reach |
-| **Left click** | Interact (like E) when something is in reach, otherwise attack toward the mouse or use the selected item |
-| **Hold F** | Eat: the selected food, or the first food you carry (holding stops you eating by accident) |
-| **Hold left click** | Eat when food is selected in the hotbar |
+| **F** / **Left click** | Use the selected item: attack, place, or **hold** to eat food. A left click also interacts when something is in reach. |
 | **R** | Pick up or put down a sleeping bag, crafting table or hideout |
 | **1 – 8** / **Mouse wheel** | Select a hotbar slot |
 | **I** or **B** | Open the backpack (items and recipes) |
@@ -92,13 +90,13 @@ All paths are relative, so the game works from the `/girpysquest/` sub-path or a
 
 ### Touchscreen
 
-Turn the device sideways. On-screen controls appear automatically:
+Turn the device sideways. Three buttons appear, matching the keyboard:
 
 - **Joystick** (bottom left): move. Push it all the way to sprint.
-- **⚔**: attack, interact or use.
-- **Eat** (green): hold it to eat. It eats the selected food, or the first food you carry, and greys out when you have none.
-- **E**: interact. **Jump**: jump. **R**: move objects.
-- **Bag**, **Map**, **❚❚** (pause): top-left buttons.
+- **Jump** (Space): jump.
+- **Use** (F / click): use the selected item. Attack, place, or hold to eat food.
+- **Interact** (E): doors, lockers, the shop, digging, resting, crafting.
+- Tap a hotbar box to pick an item. **❚❚** opens the pause menu, which has the backpack and map.
 
 On touch devices, attacks auto-aim at the nearest enemy.
 
@@ -166,7 +164,7 @@ Enemies get faster, tougher and more likely to carry forks on each floor, and mo
 
 **Hearts.** Gurpy has **3 hearts**, shown top left. Damage can take half a heart at a time. Food and resting heal, but the maximum is always 3.
 
-**Food bar.** It slowly empties as you play, faster while sprinting and slower in safe rooms or while hiding. At **0** you start losing ½ heart every 8 seconds, so keep snacks in your hotbar. To eat, **hold F** (or the green **Eat** button on a touchscreen), or select food and hold click.
+**Food bar.** It slowly empties as you play, faster while sprinting and slower in safe rooms or while hiding. At **0** you start losing ½ heart every 8 seconds, so keep snacks in your hotbar. To eat, select the food in the hotbar and **hold** F, the left mouse button, or the Use button.
 
 **Resting.** In a safe room, press **E** on a sleeping bag to rest. It heals 1 heart, costs some food, saves the game, and has a 25-second cooldown. You can carry sleeping bags (**R**) to set up your own base.
 

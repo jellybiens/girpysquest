@@ -40,7 +40,7 @@ const Player = {
     const before = p.hunger;
     p.hunger = Math.max(0, p.hunger - drain * dt);
     const hasFood = Inv.slots.some((s) => s && ITEMS[s.id].type === 'food');
-    const eatHow = Input.touch.active ? 'hold the green Eat button' : 'hold F';
+    const eatHow = Input.touch.active ? 'select it in the hotbar and hold Use' : 'select it in the hotbar and hold F or click';
     if (before >= 25 && p.hunger < 25) {
       Sound.sfx('growl');
       UI.toast(hasFood ? 'Gurpy is getting hungry! ' + eatHow + ' to eat.' : 'Gurpy is getting hungry! Find food or visit the vending machines.', 'warn', 'burger');
@@ -59,7 +59,7 @@ const Player = {
 
     if (p.hidden) {
       p.moving = false; p.sprinting = false;
-      if (Input.attackClicked()) { Player.unhide(); Input.mouse.clicked = false; Input.touch.attackPressed = false; }
+      if (Input.mouse.clicked) { Player.unhide(); Input.mouse.clicked = false; }
       return;
     }
 
@@ -123,29 +123,25 @@ const Player = {
       }
     }
 
-    // left click interacts just like E when something is in reach
-    if (Input.attackClicked() && Interact.current && !UI.pointerOverHud) {
-      Input.mouse.clicked = false; Input.touch.attackPressed = false; Input.mouse.down = false;
+    // a mouse click also interacts (like E) when something is in reach;
+    // F and the touch Use button always just use the selected item
+    if (Input.mouse.clicked && Interact.current && !UI.pointerOverHud) {
+      Input.mouse.clicked = false; Input.mouse.down = false;
       Interact.current.act();
       return;
     }
     // use selected item
     const sel = Inv.selectedItem();
     const type = sel ? ITEMS[sel.id].type : null;
-    // Eating: hold click with food selected, or hold F / the Eat button.
-    // F and the Eat button eat the selected food, or else the first food you carry.
-    const eatKey = Input.down('KeyF');
-    let foodSlot = type === 'food' ? Inv.selected : -1;
-    if (eatKey && foodSlot < 0) foodSlot = Inv.slots.findIndex((s) => s && ITEMS[s.id].type === 'food');
-    const eating = foodSlot >= 0 && (eatKey || (type === 'food' && (Input.mouse.down || Input.touch.attackDown) && !UI.pointerOverHud));
-    if (eating) {
+    // Use: attack with a weapon, hold to eat food, place a table/hideout
+    const held = Input.useHeld() && !(UI.pointerOverHud && Input.mouse.down);
+    if (type === 'food' && held) {
       p.eatT += dt;
-      if (p.eatT >= C.eatHoldSeconds) { this.eat(foodSlot); p.eatT = 0; Input.mouse.down = false; Input.touch.attackDown = false; Input.keys.KeyF = false; }
+      if (p.eatT >= C.eatHoldSeconds) { this.eat(Inv.selected); p.eatT = 0; Input.mouse.down = false; Input.touch.useDown = false; Input.keys.KeyF = false; }
     } else p.eatT = 0;
-    if (Input.hit('KeyF') && foodSlot < 0) UI.toast('No food! Find snacks around the school or buy some from the cafeteria vending machines.', 'warn');
-    if (type !== 'food' && Input.attackClicked()) {
+    if (type !== 'food' && Input.useClicked()) {
       if (type === 'placeable') this.place(Inv.selected);
-      else if (type === 'key') UI.toast('Use keys at the locked staircase door. Press E there.', 'info');
+      else if (type === 'key') UI.toast('Use keys at the locked staircase door: press Interact (E) there.', 'info');
       else this.attack();
     }
   },

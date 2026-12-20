@@ -47,7 +47,7 @@ const Input = {
   keys: {},
   pressed: {},
   mouse: { x: 480, y: 300, down: false, clicked: false, lastMove: -10 },
-  touch: { active: false, dx: 0, dy: 0, attackDown: false, attackPressed: false },
+  touch: { active: false, dx: 0, dy: 0, useDown: false, usePressed: false },
 
   init(canvas) {
     const block = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'];
@@ -119,12 +119,12 @@ const Input = {
       b.addEventListener('pointerdown', (e) => {
         e.preventDefault(); Sound.unlock();
         b.setPointerCapture(e.pointerId);
-        if (code === 'attack') { this.touch.attackDown = true; this.touch.attackPressed = true; }
+        if (code === 'use') { this.touch.useDown = true; this.touch.usePressed = true; }
         else { this.pressed[code] = true; this.keys[code] = true; }
         b.classList.add('on');
       });
       const up = () => {
-        if (code === 'attack') this.touch.attackDown = false; else this.keys[code] = false;
+        if (code === 'use') this.touch.useDown = false; else this.keys[code] = false;
         b.classList.remove('on');
       };
       b.addEventListener('pointerup', up);
@@ -134,8 +134,9 @@ const Input = {
 
   down(...codes) { return codes.some((c) => this.keys[c]); },
   hit(...codes) { return codes.some((c) => this.pressed[c]); },
-  attackClicked() { return this.mouse.clicked || this.touch.attackPressed; },
-  attackHeld() { return this.mouse.down || this.touch.attackDown; },
+  // "Use" = use the selected item (attack, eat, place): left click, F, or the Use button
+  useClicked() { return this.mouse.clicked || this.touch.usePressed || !!this.pressed.KeyF; },
+  useHeld() { return this.mouse.down || this.touch.useDown || !!this.keys.KeyF; },
   usingMouseAim() { return !this.touch.active && performance.now() - this.mouse.lastMove < 4000; },
-  endFrame() { this.pressed = {}; this.mouse.clicked = false; this.touch.attackPressed = false; },
+  endFrame() { this.pressed = {}; this.mouse.clicked = false; this.touch.usePressed = false; },
 };
