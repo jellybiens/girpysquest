@@ -135,7 +135,7 @@ const Input = {
   down(...codes) { return codes.some((c) => this.keys[c]); },
   hit(...codes) { return codes.some((c) => this.pressed[c]); },
   attackClicked() { return this.mouse.clicked || this.touch.attackPressed; },
-  attackHeld() { return this.mouse.down || this.touch.attackDown || this.keys.KeyF; },
+  attackHeld() { return this.mouse.down || this.touch.attackDown; },
   usingMouseAim() { return !this.touch.active && performance.now() - this.mouse.lastMove < 4000; },
   endFrame() { this.pressed = {}; this.mouse.clicked = false; this.touch.attackPressed = false; },
 };

@@ -122,20 +122,22 @@ const Player = {
     // use selected item
     const sel = Inv.selectedItem();
     const type = sel ? ITEMS[sel.id].type : null;
-    if (type === 'food') {
-      if (Input.attackHeld() && !UI.pointerOverHud) {
-        p.eatT += dt;
-        if (p.eatT >= C.eatHoldSeconds) { this.eat(Inv.selected); p.eatT = 0; Input.mouse.down = false; Input.touch.attackDown = false; }
-      } else p.eatT = 0;
-    } else {
-      p.eatT = 0;
-      if (Input.attackClicked()) {
-        if (type === 'placeable') this.place(Inv.selected);
-        else if (type === 'key') UI.toast('Use keys at the locked staircase door. Press E there.', 'info');
-        else this.attack();
-      }
+    // Eating: hold click with food selected, or hold F / the Eat button.
+    // F and the Eat button eat the selected food, or else the first food you carry.
+    const eatKey = Input.down('KeyF');
+    let foodSlot = type === 'food' ? Inv.selected : -1;
+    if (eatKey && foodSlot < 0) foodSlot = Inv.slots.findIndex((s) => s && ITEMS[s.id].type === 'food');
+    const eating = foodSlot >= 0 && (eatKey || (type === 'food' && (Input.mouse.down || Input.touch.attackDown) && !UI.pointerOverHud));
+    if (eating) {
+      p.eatT += dt;
+      if (p.eatT >= C.eatHoldSeconds) { this.eat(foodSlot); p.eatT = 0; Input.mouse.down = false; Input.touch.attackDown = false; Input.keys.KeyF = false; }
+    } else p.eatT = 0;
+    if (Input.hit('KeyF') && foodSlot < 0) UI.toast('No food! Find snacks around the school or buy some from the cafeteria vending machines.', 'warn');
+    if (type !== 'food' && Input.attackClicked()) {
+      if (type === 'placeable') this.place(Inv.selected);
+      else if (type === 'key') UI.toast('Use keys at the locked staircase door. Press E there.', 'info');
+      else this.attack();
     }
-    if (Input.hit('KeyF') && type !== 'food') UI.toast('Select food in the hotbar, then hold F or click to eat', 'info');
   },
 
   attack() {

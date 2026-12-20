@@ -1,7 +1,7 @@
 // Gurpy's Quest — service worker
 // Caches the game so it installs as an app and plays offline.
 // Bump VERSION whenever game files change so players get the update.
-const VERSION = 'gurpy-v1';
+const VERSION = 'gurpy-v2';
 const SHELL = [
   './',
   './index.html',

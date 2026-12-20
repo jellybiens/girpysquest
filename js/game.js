@@ -345,6 +345,10 @@ const Game = {
     if (Input.mouse.clicked && slot >= 0) { Inv.selected = slot; Sound.sfx('select'); Input.mouse.clicked = false; Input.mouse.down = false; }
 
     Player.update(dt);
+    if (Input.touch.active) {
+      const eb = this.eatBtn || (this.eatBtn = document.querySelector('.b-eat'));
+      if (eb) eb.classList.toggle('nofood', !Inv.slots.some((s) => s && ITEMS[s.id].type === 'food'));
+    }
     if (G.state !== 'play') return;
     Interact.update();
     if (G.trans || G.state !== 'play') return;
